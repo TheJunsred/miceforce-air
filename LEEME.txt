@@ -1,0 +1,16 @@
+MiceForce AIR - mismo juego, vista tipo PC (800x600 showAll), motor Adobe/Harman AIR en vez de Ruffle.
+
+1) Instala JDK 11+ y descarga el AIR SDK de Harman (airsdk.harman.com), descomprimelo.
+2) Windows:  set AIR_SDK=C:\AIRSDK   y luego   build.bat cpu
+   Linux/Mac: AIR_SDK=~/AIRSDK ./build.sh cpu
+3) Instala bin/MiceForce.apk (id distinto al APK viejo, conviven).
+
+Si va lento: ./build.sh gpu  o  ./build.sh direct  (el render cambia segun el telefono).
+Mas rapido aun: en src/Main.as pon QUALITY = StageQuality.LOW.
+
+Opciones en src/Main.as:
+- USE_BYTES=false  -> carga el SWF directo desde la URL (si el juego valida el dominio).
+- CONTROLS_IN_BARS=true -> botones en las barras negras (si no se ven, volver a false).
+- GAME_URL -> cambia la URL del swf o usa "app:/game.swf" empaquetando el SWF.
+Botones: UI oculta/muestra controles, ABC abre Enter + teclado de Android para el chat, ENT = Enter, 0-9 = digitos.
+El boton Atras de Android esta bloqueado a proposito.
